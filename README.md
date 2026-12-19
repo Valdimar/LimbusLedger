@@ -13,15 +13,6 @@ The addon is the [`LimbusLedger`](LimbusLedger) folder of this repo; the paths b
 Started as Kaius @ Bahamut's LimbusHelper 1.06 ([djlabbe/LimbusHelper](https://github.com/djlabbe/LimbusHelper))
 and was called LimbusHelper up to 2.0. On GitHub: [Valdimar/LimbusLedger](https://github.com/Valdimar/LimbusLedger).
 
-## Version
-
-**3.2.** Each update goes up by 0.1 (3.3, 3.4, ...). The zip is named to match
-(`LimbusLedger-v3.2.zip`), and `//lua list` shows the same number in game. On load, chat shows:
-
-```
-[LimbusLedger] Author: Valdimar @ Phoenix v3.2  -  //lim help for commands
-```
-
 ## Update check
 
 A few seconds after you log in, LimbusLedger checks GitHub once and always says in chat how it
