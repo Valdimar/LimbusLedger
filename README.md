@@ -5,10 +5,7 @@ Tracks the four treasure chests in Apollyon and Temenos and shows which one gave
 wrong result. Drawn with [nui](https://github.com/jintawk/nui) as one of the game's own windows
 (the same library PREMAforge uses), with the plain text overlay as a fallback.
 
-The addon is the [`LimbusLedger`](LimbusLedger) folder of this repo; the paths below (`plugin/`,
-`libs/`, `data/`) are inside it.
-
-**Author:** Valdimar @ Phoenix  **Version:** 3.2  **Commands:** `//lim`, `//limbusledger`
+**Author:** Valdimar @ Phoenix  **Version:** 3.3  **Commands:** `//lim`, `//limbusledger`
 
 Started as Kaius @ Bahamut's LimbusHelper 1.06 ([djlabbe/LimbusHelper](https://github.com/djlabbe/LimbusHelper))
 and was called LimbusHelper up to 2.0. On GitHub: [Valdimar/LimbusLedger](https://github.com/Valdimar/LimbusLedger).
@@ -18,9 +15,9 @@ and was called LimbusHelper up to 2.0. On GitHub: [Valdimar/LimbusLedger](https:
 A few seconds after you log in, LimbusLedger checks GitHub once and always says in chat how it
 went:
 
-- **Up to date:** `[LimbusLedger] Up to date (version 3.2).`
+- **Up to date:** `[LimbusLedger] Up to date (version 3.3).`
 - **Update available**, in a different colour so it stands out:
-  `[LimbusLedger] UPDATE AVAILABLE: version X.Y is out (you have 3.2). Get it from github.com/Valdimar/LimbusLedger`
+  `[LimbusLedger] UPDATE AVAILABLE: version X.Y is out (you have 3.3). Get it from github.com/Valdimar/LimbusLedger`
 - **Newer than GitHub** (an update that hasn't been released yet).
 - **Couldn't check** (no HTTPS support, or GitHub didn't answer).
 
@@ -30,8 +27,8 @@ addon to check again.
 ## Install
 
 1. Unzip `LimbusLedger-v<version>.zip` into `Windower4/addons/`. You get `addons/LimbusLedger/`.
-   Or from GitHub: download the repo (Code > Download ZIP) and copy its `LimbusLedger` folder
-   into `Windower4/addons/`.
+   Or from GitHub: download the repo (Code > Download ZIP). It unzips to a folder named
+   `LimbusLedger-main`; rename it to `LimbusLedger` and put it in `Windower4/addons/`.
 2. **Build the DLL** (below). It goes in `LimbusLedger/libs/_limbusledger.dll`. LimbusHelper's or
    PREMAforge's DLL won't work here: the name is part of the DLL.
 3. In game: `//lua unload limbushelper` if it's running, then `//lua load LimbusLedger`. To load
