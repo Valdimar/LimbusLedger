@@ -13,11 +13,6 @@ The addon is the [`LimbusLedger`](LimbusLedger) folder of this repo; the paths b
 Started as Kaius @ Bahamut's LimbusHelper 1.06 ([djlabbe/LimbusHelper](https://github.com/djlabbe/LimbusHelper))
 and was called LimbusHelper up to 2.0. On GitHub: [Valdimar/LimbusLedger](https://github.com/Valdimar/LimbusLedger).
 
-> Status: untested in game. The Lua was run headless against a stand-in for Windower and nui
-> (every state of the window, dragging, zoning, cutscenes, the fallback, the data import), but
-> nothing here has been on a live client yet. If the window looks wrong, `//lim ui` says what nui
-> is doing; `//lim ui text` switches to the text overlay.
-
 ## Version
 
 **3.2.** Each update goes up by 0.1 (3.3, 3.4, ...). The zip is named to match
@@ -198,105 +193,6 @@ LimbusLedger carries `nexus_client.lua`, so when **Nexus** (the manager for the 
 reports in by itself: Nexus decides which window is drawn on top where two overlap (the lower one, so
 its frame title isn't covered), and its panel can show, hide, lock and unlock LimbusLedger (`//lim show` / `hide` / `lock` / `unlock`). Nothing is sent anywhere
 while Nexus isn't loaded. See Nexus's README.
-
-## Changes in 3.2
-
-- On GitHub ([Valdimar/LimbusLedger](https://github.com/Valdimar/LimbusLedger)). Says in chat
-  whether a newer version is out, a few seconds after login (`update_check.lua`, new file).
-
-## Changes in 3.1
-
-- Shorter bottom-line messages (`Bonus! Resets in 5s`, `Bonus! //lim reset`, `NE is the bonus?`,
-  `2 chests left`), so the window is about a fifth narrower: the chest rows set its width now.
-
-## Changes in 3.0
-
-- No distances to the chests. The nearest chest is still marked with `>` and a faint highlight.
-
-## Changes in 2.9
-
-- "Code" always shows: grey when you don't hold this zone's Code, green when you do.
-- `//lim cards off` / `//lim code off` hide the card squares / the Code marker (both on by default,
-  saved per character); `on` brings them back.
-
-## Changes in 2.8
-
-- Floor cards: a square per card on each sector's row, filled green as it lands in the Temporary
-  bag (Temenos N/W/E 1-4, C 1-3; Apollyon NW/NE 1-5, SW/SE 1-4).
-- A gold "Code" while you hold the zone's Temenos / Apollyon Code.
-- The text overlay shows cards as `##--` after each chest, and the Code on its own line.
-
-## Changes in 2.7
-
-- The "Opened n/4" row and the line under it are gone too: the chest rows start at the top of
-  the window, which is a row shorter.
-
-## Changes in 2.6
-
-- The gauge beside "Opened n/4" is gone: the rows below already show which chests are open.
-  The window keeps its size.
-
-## Changes in 2.5
-
-- `//lim lock` / `//lim unlock`: stop the window being dragged, or allow it again (saved per character).
-  Nexus's panel has Lock / Unlock for it.
-
-## Changes in 2.4
-
-- The short command is `//lim` (was `//ll`): LightLuggage uses `//ll` too, and Windower sent it
-  there. `//limbusledger` still works.
-
-## Changes in 2.3
-
-- Works with Nexus (`nexus_client.lua`, new file): it knows where the window is and draws it above or
-  below the other nui windows.
-
-## Changes in 2.2
-
-- Window settings per character: position, scale, text or window, and the text overlay's font
-  and size. Re-applied when you log in on another character. (Chest progress, run history and
-  stats were already per character.)
-
-## Changes in 2.1
-
-- Renamed **LimbusLedger**: folder `addons/LimbusLedger`, commands `//ll` and `//limbusledger`,
-  DLL `libs/_limbusledger.dll`, chat lines start with `[LimbusLedger]`, an author line on load
-- The first load copies LimbusHelper's settings, saved chests and run history
-
-## Changes in 2.0
-
-- Drawn with nui as one of the game's own windows: frame in your window style, the game's fonts,
-  a gauge for chests opened, a fixed even size, the zone's name on the frame
-- Dragging the window is saved; clicks on it don't reach the game; `//ll scale`
-- Hides while zoning and in cutscenes
-- `//ll ui` shows how it's drawn and nui's status; `//ll ui text` / `nui` switches
-- The text overlay stays as the fallback; `//ll hide` now really hides (it used to come back
-  within half a second inside Limbus)
-
-## Changes in 1.12
-
-- Overlay uses Consolas (fixed width) so the columns and distances line up; `//ll font`
-- `//ll undo` takes the last run out of history and back onto the overlay to fix it
-- `//ll history` shows at most 20 runs
-- The overlay only redraws when its text changes
-
-## Changes in 1.11
-
-- `//ll stats <name>` / `//ll history <name>` for any character with logged runs
-- `//ll stats all`: a line per character (runs, bonuses, average chests to the bonus, units per
-  run), then combined totals; `//ll history all` lists every character's runs together
-
-## Changes from 1.06
-
-- Distance check runs before the duplicate-line cooldown, so a ??? can't block a real chest
-- `//ll sector <sector> 5000` logs a bonus
-- Bonus results and opening order are saved and survive a reload
-- Gold colour for bonus chests; orange "Bonus?" for the likely last chest
-- Live distances and nearest-chest marker
-- Auto-reset cancelled on zoning out or manual reset; `//ll reset <zone>` works outside Limbus
-- Dragged position saved; `//ll pos x y` and `//ll size n`
-- Debug output goes to a file instead of chat
-- Run history with `//ll stats` and `//ll history`
 
 ## Credits
 
