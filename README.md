@@ -29,8 +29,9 @@ addon to check again.
 1. Unzip `LimbusLedger-v<version>.zip` into `Windower4/addons/`. You get `addons/LimbusLedger/`.
    Or from GitHub: download the repo (Code > Download ZIP). It unzips to a folder named
    `LimbusLedger-main`; rename it to `LimbusLedger` and put it in `Windower4/addons/`.
-2. **Build the DLL** (below). It goes in `LimbusLedger/libs/_limbusledger.dll`. LimbusHelper's or
-   PREMAforge's DLL won't work here: the name is part of the DLL.
+2. **The DLL comes with it:** `libs/_limbusledger.dll` from this repo is built and ready to use.
+   You only need to build it yourself if you change `plugin/` (see Building the DLL). LimbusHelper's
+   or PREMAforge's DLL won't work here: the name is part of the DLL.
 3. In game: `//lua unload limbushelper` if it's running, then `//lua load LimbusLedger`. To load
    it every time, change `lua load limbushelper` to `lua load LimbusLedger` in
    `Windower4/scripts/init.txt`.
@@ -40,6 +41,8 @@ chests and run history from `addons/LimbusHelper/data/` (chat says how many file
 aren't changed; once it has them you can delete the `LimbusHelper` folder. Load only one of the two.
 
 **Updating:** unzip over the old copy and `//lua r limbusledger`. Your data in `data/` is kept.
+If an update brings a new `libs/_limbusledger.dll`, `//lua unload limbusledger` before copying it
+in: the game locks a loaded DLL, so the copy fails while the addon is running.
 Rebuild the DLL only when `plugin/` changes: the DLL keeps its own number (2.1, in
 `plugin/LimbusLedgerModule.cpp`), so 2.2 needs no rebuild.
 
@@ -47,6 +50,9 @@ Rebuild the DLL only when `plugin/` changes: the DLL keeps its own number (2.1, 
 takes the command. Use `//limbusledger` then, or unload the other.
 
 ## Building the DLL
+
+Optional: the repo already has a built `libs/_limbusledger.dll`. Build it yourself only if you
+change `plugin/` or would rather not use a prebuilt file.
 
 nui is a C++ library, compiled into this addon's own DLL: no installer, nothing shared with other
 addons. The source is in `plugin/`: `LimbusLedgerModule.cpp` plus `plugin/nui/`, an unchanged copy
@@ -65,7 +71,7 @@ you already have it.
 
 **Linux or WSL:** `sudo apt install g++-mingw-w64-i686`, then `sh plugin/build.sh`.
 
-It prints `built libs/_limbusledger.dll` (about 1.4 MB).
+It prints `built libs/_limbusledger.dll` (about 730 KB).
 
 ## The window
 
