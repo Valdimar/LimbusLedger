@@ -5,7 +5,7 @@ Tracks the four treasure chests in Apollyon and Temenos and shows which one gave
 wrong result. Drawn with [nui](https://github.com/jintawk/nui) as one of the game's own windows
 (the same library PREMAforge uses), with the plain text overlay as a fallback.
 
-**Author:** Valdimar @ Phoenix  **Version:** 3.3  **Commands:** `//lim`, `//limbusledger`
+**Author:** Valdimar @ Phoenix  **Version:** 3.4  **Commands:** `//lim`, `//limbusledger`
 
 Started as Kaius @ Bahamut's LimbusHelper 1.06 ([djlabbe/LimbusHelper](https://github.com/djlabbe/LimbusHelper))
 and was called LimbusHelper up to 2.0. On GitHub: [Valdimar/LimbusLedger](https://github.com/Valdimar/LimbusLedger).
@@ -15,9 +15,9 @@ and was called LimbusHelper up to 2.0. On GitHub: [Valdimar/LimbusLedger](https:
 A few seconds after you log in, LimbusLedger checks GitHub once and always says in chat how it
 went:
 
-- **Up to date:** `[LimbusLedger] Up to date (version 3.3).`
+- **Up to date:** `[LimbusLedger] Up to date (version 3.4).`
 - **Update available**, in a different colour so it stands out:
-  `[LimbusLedger] UPDATE AVAILABLE: version X.Y is out (you have 3.3). Get it from github.com/Valdimar/LimbusLedger`
+  `[LimbusLedger] UPDATE AVAILABLE: version X.Y is out (you have 3.4). Get it from github.com/Valdimar/LimbusLedger`
 - **Newer than GitHub** (an update that hasn't been released yet).
 - **Couldn't check** (no HTTPS support, or GitHub didn't answer).
 
@@ -121,7 +121,9 @@ countdown is cancelled.
   twice as big, like the game's own windows. `//lim scale one` draws 1:1 screen pixels, or give a
   number (`//lim scale 1.5`).
 - **Window style:** follows the one you pick in the game's config menu.
-- **Hides** while you zone (from leaving until the next zone loads) and during cutscenes.
+- **Hides** while you zone (from leaving until the next zone loads). In Apollyon and Temenos it
+  stays up during events, so it's there while the Limbus menus are open; elsewhere (`//lim show`)
+  it hides during cutscenes.
 - `//lim show` outside Limbus shows both zones in one window titled Limbus; `//lim hide` hides it
   until `//lim show`.
 

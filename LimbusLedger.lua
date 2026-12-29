@@ -36,6 +36,8 @@
             newer version is out (update_check.lua)
       3.3   the repo has the addon's files at the top level; the update check
             reads main/LimbusLedger.lua
+      3.4   stays up during events in Apollyon and Temenos, so it shows while
+            the Limbus menus are open (status 4 hid it before)
 
     Apollyon chests: NW (-211, 542, 0)   NE (214, 542, 0)
                      SW (-109, -429, 0)  SE (112, -430, 0)
@@ -45,7 +47,7 @@
 
 _addon.name     = 'LimbusLedger'
 _addon.author   = 'Valdimar @ Phoenix'
-_addon.version  = '3.3'
+_addon.version  = '3.4'
 _addon.commands = {'limbusledger', 'lim'}   -- (2.4) //lim: LightLuggage is //ll too
 
 -- (3.2) Says in chat when a newer version is on GitHub (once per load; see update_check.lua)
@@ -920,7 +922,8 @@ local function hide_display()
 end
 
 local function refresh_display()
-    if user_hidden or zoning or in_cutscene or not (active_zone or manual_show) then
+    -- (3.4) In Apollyon / Temenos an event (status 4: the Limbus NPC menus) doesn't hide it
+    if user_hidden or zoning or (in_cutscene and not active_zone) or not (active_zone or manual_show) then
         hide_display()
         return
     end
