@@ -38,6 +38,9 @@
             reads main/LimbusLedger.lua
       3.4   stays up during events in Apollyon and Temenos, so it shows while
             the Limbus menus are open (status 4 hid it before)
+      3.5   a sector's name turns green once all its cards are in; //lim cards
+            list prints the Temporary bag by sector; //lim debug logs every
+            change to the Temporary bag
 
     Apollyon chests: NW (-211, 542, 0)   NE (214, 542, 0)
                      SW (-109, -429, 0)  SE (112, -430, 0)
@@ -47,7 +50,7 @@
 
 _addon.name     = 'LimbusLedger'
 _addon.author   = 'Valdimar @ Phoenix'
-_addon.version  = '3.4'
+_addon.version  = '3.5'
 _addon.commands = {'limbusledger', 'lim'}   -- (2.4) //lim: LightLuggage is //ll too
 
 -- (3.2) Says in chat when a newer version is on GitHub (once per load; see update_check.lua)
@@ -258,6 +261,7 @@ local active_zone      = nil
 local manual_show      = false
 local last_record_time = 0
 local frame_count      = 0
+local last_temp_text   = nil    -- (3.5) the Temporary bag last logged by //lim debug
 local shown_text       = nil    -- last text put on the overlay
 local user_hidden      = false  -- //lim hide
 local zoning           = false  -- between leaving a zone and the next one loading
@@ -519,6 +523,31 @@ local function sector_cards(zone_id, sector, held)
     return list
 end
 
+-- (3.5) What a Temporary item id is, if it's one of ours: 'Temenos N F2', 'Apollyon Code'
+local function temp_item_label(id)
+    for zone_id, secs in pairs(CARDS) do
+        if CODE_ITEM[zone_id] == id then return zone_name[zone_id]..' Code' end
+        for sec, c in pairs(secs) do
+            if id >= c.first and id < c.first + c.max then
+                return zone_name[zone_id]..' '..sec..' F'..(id - c.first + 1)
+            end
+        end
+    end
+    return nil
+end
+
+-- (3.5) The Temporary bag as text: our cards and Codes named, anything else by id
+local function temp_items_text(held)
+    local ids = {}
+    for id in pairs(held) do ids[#ids+1] = id end
+    table.sort(ids)
+    local parts = {}
+    for _, id in ipairs(ids) do
+        parts[#parts+1] = id..(temp_item_label(id) and (' ('..temp_item_label(id)..')') or '')
+    end
+    return #parts > 0 and table.concat(parts, ', ') or 'empty'
+end
+
 -- ---------------------------------------------------------------------------
 -- What the window shows. Built once per refresh and drawn either as the
 -- nui game window or as the plain text overlay.
@@ -560,6 +589,12 @@ local function build_section(zone_id, me, held)
         sec.rows[#sec.rows+1] = {label = s, tag = tag, kind = kind,
                                  nearest = (s == nearest),
                                  cards = setting_on(settings.show_cards) and sector_cards(zone_id, s, held) or {}}
+        -- (3.5) every card of this sector is in: the sector's name turns green
+        local row = sec.rows[#sec.rows]
+        row.complete = #row.cards > 0
+        for _, have in ipairs(row.cards) do
+            if not have then row.complete = false end
+        end
     end
     return sec
 end
@@ -621,7 +656,7 @@ local function view_to_text(view)
         if i > 1 then lines[#lines+1] = '' end
         lines[#lines+1] = C_HEAD..'=== '..sec.name..' ==='..C_END
         for _, r in ipairs(sec.rows) do
-            local row = r.label..string.rep(' ', 3 - #r.label)..': '
+            local row = (r.complete and (C_STD..r.label..C_END) or r.label)..string.rep(' ', 3 - #r.label)..': '
                 ..TEXT_COLOR[r.kind]..r.tag..string.rep(' ', 9 - #r.tag)..C_END
             if #(r.cards or {}) > 0 then
                 local got = ''
@@ -815,7 +850,7 @@ local function nui_layout(view)
                 cmd_line(body, 'R', fx(PAD_X - 5), fx(y - 1), fx(right + 5), fx(y + LINE - 1), NUI_COLOR.near)
                 cmd_line(body, 'T', fx(PAD_X), fx(y), NUI_COLOR.text, '>')
             end
-            cmd_line(body, 'T', fx(x_label), fx(y), NUI_COLOR.text, r.label)
+            cmd_line(body, 'T', fx(x_label), fx(y), r.complete and NUI_COLOR.std or NUI_COLOR.text, r.label)
             cmd_line(body, 'T', fx(x_tag), fx(y), NUI_COLOR[r.kind], r.tag)
             -- (2.8) one square per floor card, green once it's in the Temporary bag
             local sy = y + math.floor((16 - CARD_SQ) / 2 + 0.5)
@@ -1080,6 +1115,15 @@ windower.register_event('prerender', function()
     frame_count = frame_count + 1
     if frame_count < REFRESH_FRAMES then return end
     frame_count = 0
+
+    -- (3.5) //lim debug: log the Temporary bag whenever it changes
+    if debug_mode then
+        local text = temp_items_text(temp_items())
+        if text ~= last_temp_text then
+            debug_write('temp', 'Temporary bag: '..text)
+            last_temp_text = text
+        end
+    end
 
     -- cutscenes (status 4): hide, like the game's own windows
     local player = windower.ffxi.get_player()
@@ -1611,6 +1655,23 @@ windower.register_event('addon command', function(cmd, ...)
         refresh_display()
         msg('Hidden until //lim show.')
 
+    elseif cmd == 'cards' and args[1] and args[1]:lower() == 'list' then
+        -- (3.5) what the Temporary bag holds now, by zone and sector
+        local held = temp_items()
+        for _, zone_id in ipairs(ZONES) do
+            local parts = {}
+            for _, sec in ipairs(zone_sectors[zone_id]) do
+                local got = {}
+                for k, have in ipairs(sector_cards(zone_id, sec, held)) do
+                    got[#got+1] = have and ('F'..k) or '-'
+                end
+                parts[#parts+1] = sec..' '..table.concat(got, ' ')
+            end
+            msg(zone_name[zone_id]..': '..table.concat(parts, '  |  ')
+                ..'  |  Code '..(held[CODE_ITEM[zone_id]] and 'yes' or 'no'))
+        end
+        msg('Temporary bag: '..temp_items_text(held))
+
     elseif cmd == 'cards' or cmd == 'code' then
         local key = (cmd == 'cards') and 'show_cards' or 'show_code'
         local what = (cmd == 'cards') and 'Floor card squares' or 'The Code marker'
@@ -1649,6 +1710,7 @@ windower.register_event('addon command', function(cmd, ...)
         windower.add_to_chat(c, '  //lim show / hide           - Show (both zones outside Limbus) / hide')
         windower.add_to_chat(c, '  //lim lock / unlock         - Stop the window being dragged / allow it')
         windower.add_to_chat(c, '  //lim cards [on|off]        - Floor card squares (shown by default)')
+        windower.add_to_chat(c, '  //lim cards list            - What your Temporary bag holds, by sector')
         windower.add_to_chat(c, '  //lim code [on|off]         - The Code marker (shown by default)')
 
     else

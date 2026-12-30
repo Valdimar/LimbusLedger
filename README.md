@@ -5,7 +5,7 @@ Tracks the four treasure chests in Apollyon and Temenos and shows which one gave
 wrong result. Drawn with [nui](https://github.com/jintawk/nui) as one of the game's own windows
 (the same library PREMAforge uses), with the plain text overlay as a fallback.
 
-**Author:** Valdimar @ Phoenix  **Version:** 3.4  **Commands:** `//lim`, `//limbusledger`
+**Author:** Valdimar @ Phoenix  **Version:** 3.5  **Commands:** `//lim`, `//limbusledger`
 
 Started as Kaius @ Bahamut's LimbusHelper 1.06 ([djlabbe/LimbusHelper](https://github.com/djlabbe/LimbusHelper))
 and was called LimbusHelper up to 2.0. On GitHub: [Valdimar/LimbusLedger](https://github.com/Valdimar/LimbusLedger).
@@ -15,9 +15,9 @@ and was called LimbusHelper up to 2.0. On GitHub: [Valdimar/LimbusLedger](https:
 A few seconds after you log in, LimbusLedger checks GitHub once and always says in chat how it
 went:
 
-- **Up to date:** `[LimbusLedger] Up to date (version 3.4).`
+- **Up to date:** `[LimbusLedger] Up to date (version 3.5).`
 - **Update available**, in a different colour so it stands out:
-  `[LimbusLedger] UPDATE AVAILABLE: version X.Y is out (you have 3.4). Get it from github.com/Valdimar/LimbusLedger`
+  `[LimbusLedger] UPDATE AVAILABLE: version X.Y is out (you have 3.5). Get it from github.com/Valdimar/LimbusLedger`
 - **Newer than GitHub** (an update that hasn't been released yet).
 - **Couldn't check** (no HTTPS support, or GitHub didn't answer).
 
@@ -44,10 +44,7 @@ aren't changed; once it has them you can delete the `LimbusHelper` folder. Load 
 If an update brings a new `libs/_limbusledger.dll`, `//lua unload limbusledger` before copying it
 in: the game locks a loaded DLL, so the copy fails while the addon is running.
 Rebuild the DLL only when `plugin/` changes: the DLL keeps its own number (2.1, in
-`plugin/LimbusLedgerModule.cpp`), so 2.2 needs no rebuild.
-
-**`//lim` clash:** if you also run an addon that uses `//lim` (Light Luggage does), one of them
-takes the command. Use `//limbusledger` then, or unload the other.
+`plugin/LimbusLedgerModule.cpp`), and it hasn't changed since 2.1.
 
 ## Building the DLL
 
@@ -103,8 +100,9 @@ frame, the way the game titles its own windows.
   get for clearing a floor), filled green as the card lands in your Temporary bag. Temenos: N, W
   and E F1-4, C F1-3. Apollyon: NW 1-5, SW 1-4, NE 1-5, SE 1-4. The game has items for higher
   floors (towers to F7, Central F4); if you ever hold one, that row grows a square for it. Cards
-  are Temporary items, so the squares empty when you leave the zone. Shown by default;
-  `//lim cards off` hides them (and the window gets narrower).
+  are Temporary items, so the squares empty when you leave the zone. Once every card of a sector
+  is in, that sector's name turns green. Shown by default; `//lim cards off` hides them (and the
+  window gets narrower). `//lim cards list` prints what your Temporary bag holds, by sector.
 - **Bottom line:** what's next: `Open a chest to start`, `2 chests left`,
   `NE is the bonus?`, `Bonus! Resets in 5s`. **Code** at its right end is
   this zone's Temenos / Apollyon Code (a Temporary item): **green** while you hold one, **grey**
@@ -152,10 +150,11 @@ chest. Lines within 10 seconds of a recorded chest are treated as duplicates.
 | `//lim pos <x> <y>` | Move the window |
 | `//lim scale ui\|one\|<n>` | Size of the game window: like the game's own (default), 1:1 pixels, or a number (0.5-4) |
 | `//lim cards [on\|off]` | The floor card squares (on by default; alone, flips it). Per character |
+| `//lim cards list` | What your Temporary bag holds right now: each sector's floors, the Code, and every item id (handy to check the squares against the game) |
 | `//lim code [on\|off]` | The Code marker (on by default; alone, flips it). Per character |
 | `//lim ui [text\|nui]` | How it's drawn now and nui's status / switch (reloads) |
 | `//lim size <n>` / `//lim font <name>` | Text overlay only: font size (6-40) / font (keep it fixed-width) |
-| `//lim debug` | Toggle logging every incoming chat line to `data/debug_<date>.log` |
+| `//lim debug` | Toggle logging every incoming chat line to `data/debug_<date>.log`, and every change to your Temporary bag (cards and Codes) |
 | `//lim show` / `hide` | Show (both zones outside Limbus) / hide until `//lim show` |
 | `//lim lock` / `unlock` | Stop the window being dragged / allow it again |
 
