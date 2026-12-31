@@ -5,7 +5,7 @@ Tracks the four treasure chests in Apollyon and Temenos and shows which one gave
 wrong result. Drawn with [nui](https://github.com/jintawk/nui) as one of the game's own windows
 (the same library PREMAforge uses), with the plain text overlay as a fallback.
 
-**Author:** Valdimar @ Phoenix  **Version:** 3.5  **Commands:** `//lim`, `//limbusledger`
+**Author:** Valdimar @ Phoenix  **Version:** 3.6  **Commands:** `//lim`, `//limbusledger`
 
 Started as Kaius @ Bahamut's LimbusHelper 1.06 ([djlabbe/LimbusHelper](https://github.com/djlabbe/LimbusHelper))
 and was called LimbusHelper up to 2.0. On GitHub: [Valdimar/LimbusLedger](https://github.com/Valdimar/LimbusLedger).
@@ -15,9 +15,9 @@ and was called LimbusHelper up to 2.0. On GitHub: [Valdimar/LimbusLedger](https:
 A few seconds after you log in, LimbusLedger checks GitHub once and always says in chat how it
 went:
 
-- **Up to date:** `[LimbusLedger] Up to date (version 3.5).`
+- **Up to date:** `[LimbusLedger] Up to date (version 3.6).`
 - **Update available**, in a different colour so it stands out:
-  `[LimbusLedger] UPDATE AVAILABLE: version X.Y is out (you have 3.5). Get it from github.com/Valdimar/LimbusLedger`
+  `[LimbusLedger] UPDATE AVAILABLE: version X.Y is out (you have 3.6). Get it from github.com/Valdimar/LimbusLedger`
 - **Newer than GitHub** (an update that hasn't been released yet).
 - **Couldn't check** (no HTTPS support, or GitHub didn't answer).
 
@@ -93,25 +93,26 @@ frame, the way the game titles its own windows.
   | Red **Unopened** | not opened yet |
   | Green **Opened** | gave the standard 3,000 |
   | Gold **BONUS!** | gave the bonus |
-  | Orange **Bonus?** | the last unopened chest after three standard ones |
+  | Orange **Bonus?** | the last unopened chest after three standard ones (a guess: the game doesn't always give a bonus in four) |
 
   `>` and a faint highlight mark the chest nearest to you.
 - **Floor cards:** each row has a square per floor card of that sector (the Temporary items you
   get for clearing a floor), filled green as the card lands in your Temporary bag. Temenos: N, W
-  and E F1-4, C F1-3. Apollyon: NW 1-5, SW 1-4, NE 1-5, SE 1-4. The game has items for higher
-  floors (towers to F7, Central F4); if you ever hold one, that row grows a square for it. Cards
-  are Temporary items, so the squares empty when you leave the zone. Once every card of a sector
+  and E F1-7, C F1-4 (25 in all). Apollyon: NW 1-5, SW 1-4, NE 1-5, SE 1-4 (18). The game wants
+  every card of the zone before any chest opens. Cards are Temporary items, so the squares empty
+  when you leave the zone, or when a chest takes them. Once every card of a sector
   is in, that sector's name turns green. Shown by default; `//lim cards off` hides them (and the
   window gets narrower). `//lim cards list` prints what your Temporary bag holds, by sector.
 - **Bottom line:** what's next: `Open a chest to start`, `2 chests left`,
-  `NE is the bonus?`, `Bonus! Resets in 5s`. **Code** at its right end is
+  `NE is the bonus?`, `Bonus! Resets in 5s`, `No bonus, resets 5s`. **Code** at its right end is
   this zone's Temenos / Apollyon Code (a Temporary item): **green** while you hold one, **grey**
   when you don't. In the both-zones view it's beside each zone's name. Shown by default;
   `//lim code off` hides it.
 
 The window is the same size whatever it shows, so nothing jumps around as chests open. After a
-bonus, tracking resets 5 seconds later; if you leave the zone or reset by hand before then, the
-countdown is cancelled.
+bonus, tracking resets 5 seconds later. So does a run where all four chests gave the standard
+3,000: it goes into your history as "no bonus" and you start over. If you leave the zone or reset
+by hand before then, the countdown is cancelled.
 
 - **Drag it** by holding the left mouse button anywhere on it. The spot is saved (separately from
   the text overlay's). Clicks on the window don't reach the game.

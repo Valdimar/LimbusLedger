@@ -41,6 +41,10 @@
       3.5   a sector's name turns green once all its cards are in; //lim cards
             list prints the Temporary bag by sector; //lim debug logs every
             change to the Temporary bag
+      3.6   all four chests opened with no bonus: the run is logged as "no
+            bonus" and tracking resets 5 s later, like after a bonus (the game
+            doesn't always give one in four); Temenos towers have 7 floor cards
+            and Central 4 (25 in all, as the game needs to open a chest)
 
     Apollyon chests: NW (-211, 542, 0)   NE (214, 542, 0)
                      SW (-109, -429, 0)  SE (112, -430, 0)
@@ -50,7 +54,7 @@
 
 _addon.name     = 'LimbusLedger'
 _addon.author   = 'Valdimar @ Phoenix'
-_addon.version  = '3.5'
+_addon.version  = '3.6'
 _addon.commands = {'limbusledger', 'lim'}   -- (2.4) //lim: LightLuggage is //ll too
 
 -- (3.2) Says in chat when a newer version is on GitHub (once per load; see update_check.lua)
@@ -491,8 +495,8 @@ local function setting_on(v) return v == true or v == 'true' end
 
 local TEMP_BAG = 3
 local CARDS = {
-    [TEMENOS]  = {N  = {first = 9956, n = 4, max = 7}, W  = {first = 9963, n = 4, max = 7},
-                  E  = {first = 9970, n = 4, max = 7}, C  = {first = 9977, n = 3, max = 4}},
+    [TEMENOS]  = {N  = {first = 9956, n = 7, max = 7}, W  = {first = 9963, n = 7, max = 7},
+                  E  = {first = 9970, n = 7, max = 7}, C  = {first = 9977, n = 4, max = 4}},
     [APOLLYON] = {NW = {first = 9981, n = 5, max = 5}, SW = {first = 9986, n = 4, max = 4},
                   NE = {first = 9990, n = 5, max = 5}, SE = {first = 9995, n = 4, max = 4}},
 }
@@ -614,6 +618,12 @@ local function build_view()
             view.footer = pending_reset[active_zone]
                 and ('Bonus! Resets in '..RESET_DELAY..'s')
                 or 'Bonus! //lim reset'
+        elseif sec.opened == 4 then
+            -- (3.6) all four open, none was the bonus
+            view.footer_kind = 'dim'
+            view.footer = pending_reset[active_zone]
+                and ('No bonus, resets '..RESET_DELAY..'s')
+                or 'No bonus. //lim reset'
         elseif predicted then
             view.footer_kind = 'pred'
             view.footer = predicted..' is the bonus?'
@@ -638,6 +648,8 @@ local function footer_candidates()
     local longest = 'NW'
     return {
         'Bonus! Resets in '..RESET_DELAY..'s',
+        'No bonus, resets '..RESET_DELAY..'s',
+        'No bonus. //lim reset',
         'Bonus! //lim reset',
         longest..' is the bonus?',
         'Open a chest to start',
@@ -982,7 +994,8 @@ end
 
 -- log_unfinished: write a no-bonus run to history (manual reset of a partial run)
 local function reset_zone(zone_id, log_unfinished)
-    if log_unfinished and #run_order[zone_id] > 0 and not zone_has_bonus(zone_id) then
+    -- (3.6) a run of all four is logged when the fourth opens, so not again here
+    if log_unfinished and #run_order[zone_id] > 0 and #run_order[zone_id] < 4 and not zone_has_bonus(zone_id) then
         log_run(zone_id, nil)
     end
     cancel_reset(zone_id)
@@ -1022,6 +1035,17 @@ local function record_chest(zone_id, sector, amount)
         schedule_reset(zone_id)
     else
         msg('Standard ('..commas(amount)..') at '..where..'.', 167)
+        -- (3.6) all four opened and none was the bonus: log it and start over
+        local all = true
+        for _, s in ipairs(zone_sectors[zone_id]) do
+            if not tracking[zone_id][s] then all = false end
+        end
+        if all then
+            log_run(zone_id, nil)
+            msg('All four '..zone_name[zone_id]..' chests opened, no bonus this time. Tracking resets in '
+                ..RESET_DELAY..' seconds...', 167)
+            schedule_reset(zone_id)
+        end
     end
 
     refresh_display()
