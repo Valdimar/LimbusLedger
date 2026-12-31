@@ -5,7 +5,7 @@ Tracks the four treasure chests in Apollyon and Temenos and shows which one gave
 wrong result. Drawn with [nui](https://github.com/jintawk/nui) as one of the game's own windows
 (the same library PREMAforge uses), with the plain text overlay as a fallback.
 
-**Author:** Valdimar @ Phoenix  **Version:** 3.6  **Commands:** `//lim`, `//limbusledger`
+**Author:** Valdimar @ Phoenix  **Version:** 3.7  **Commands:** `//lim`, `//limbusledger`
 
 Started as Kaius @ Bahamut's LimbusHelper 1.06 ([djlabbe/LimbusHelper](https://github.com/djlabbe/LimbusHelper))
 and was called LimbusHelper up to 2.0. On GitHub: [Valdimar/LimbusLedger](https://github.com/Valdimar/LimbusLedger).
@@ -15,9 +15,9 @@ and was called LimbusHelper up to 2.0. On GitHub: [Valdimar/LimbusLedger](https:
 A few seconds after you log in, LimbusLedger checks GitHub once and always says in chat how it
 went:
 
-- **Up to date:** `[LimbusLedger] Up to date (version 3.6).`
+- **Up to date:** `[LimbusLedger] Up to date (version 3.7).`
 - **Update available**, in a different colour so it stands out:
-  `[LimbusLedger] UPDATE AVAILABLE: version X.Y is out (you have 3.6). Get it from github.com/Valdimar/LimbusLedger`
+  `[LimbusLedger] UPDATE AVAILABLE: version X.Y is out (you have 3.7). Get it from github.com/Valdimar/LimbusLedger`
 - **Newer than GitHub** (an update that hasn't been released yet).
 - **Couldn't check** (no HTTPS support, or GitHub didn't answer).
 
@@ -106,7 +106,7 @@ frame, the way the game titles its own windows.
 - **Bottom line:** what's next: `Open a chest to start`, `2 chests left`,
   `NE is the bonus?`, `Bonus! Resets in 5s`, `No bonus, resets 5s`. **Code** at its right end is
   this zone's Temenos / Apollyon Code (a Temporary item): **green** while you hold one, **grey**
-  when you don't. In the both-zones view it's beside each zone's name. Shown by default;
+  when you don't. In the both-zones view it's on each zone's name line, lined up with the card squares. Shown by default;
   `//lim code off` hides it.
 
 The window is the same size whatever it shows, so nothing jumps around as chests open. After a

@@ -45,6 +45,8 @@
             bonus" and tracking resets 5 s later, like after a bonus (the game
             doesn't always give one in four); Temenos towers have 7 floor cards
             and Central 4 (25 in all, as the game needs to open a chest)
+      3.7   in the both-zones view "Code" starts at the box column, in line
+            with the card squares, not at the window's right edge
 
     Apollyon chests: NW (-211, 542, 0)   NE (214, 542, 0)
                      SW (-109, -429, 0)  SE (112, -430, 0)
@@ -54,7 +56,7 @@
 
 _addon.name     = 'LimbusLedger'
 _addon.author   = 'Valdimar @ Phoenix'
-_addon.version  = '3.6'
+_addon.version  = '3.7'
 _addon.commands = {'limbusledger', 'lim'}   -- (2.4) //lim: LightLuggage is //ll too
 
 -- (3.2) Says in chat when a newer version is on GitHub (once per load; see update_check.lua)
@@ -849,7 +851,9 @@ local function nui_layout(view)
         if #view.sections > 1 then
             cmd_line(body, 'T', fx(PAD_X), fx(y), NUI_COLOR.head, sec.name)
             if view.show_code then
-                cmd_line(body, 'T', fx(right - text_w(CODE_TXT)), fx(y),
+                -- (3.7) in line with the card squares; at the right edge when they're hidden
+                local cx = (col.cards >= text_w(CODE_TXT)) and x_cards or (right - text_w(CODE_TXT))
+                cmd_line(body, 'T', fx(cx), fx(y),
                          sec.code and NUI_COLOR.std or NUI_COLOR.nocode, CODE_TXT)
             end
             y = y + LINE
